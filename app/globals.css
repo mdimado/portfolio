@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --orange: #FF6B1A;
+  --orange-dim: #cc4a00;
+  --orange-glow: rgba(255, 107, 26, 0.15);
+  --orange-subtle: rgba(255, 107, 26, 0.07);
+  --orange-border: rgba(255, 107, 26, 0.18);
+  --bg: #09090A;
+  --bg2: #0f0f10;
+  --surface: #141414;
+  --surface2: #1a1a1a;
+  --text: #E8E4DC;
+  --text-dim: #888880;
+  --text-muted: #3a3a38;
+  --border: rgba(255, 107, 26, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans), sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Hide cursor on mobile */
+@media (hover: none) {
+  body { cursor: auto; }
+  .custom-cursor, .custom-cursor-ring { display: none; }
+}
+
+::selection {
+  background: var(--orange);
+  color: #000;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 2px; }
+
+/* Noise overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.3;
+}
+
+/* Grid background */
+.grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 80% at 15% 50%, black 10%, transparent 75%);
+  pointer-events: none;
+}
+
+/* Orange glow blob */
+.glow-blob {
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,107,26,0.1) 0%, transparent 65%);
+  pointer-events: none;
+  animation: blobPulse 7s ease-in-out infinite;
+}
+
+@keyframes blobPulse {
+  0%, 100% { transform: scale(1) translateY(0); opacity: 0.8; }
+  50% { transform: scale(1.08) translateY(-20px); opacity: 0.5; }
+}
+
+/* Blinking cursor */
+.blink {
+  animation: blink 1s step-end infinite;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Terminal typing */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up-1 { animation: fadeUp 0.6s 0.1s both; }
+.fade-up-2 { animation: fadeUp 0.6s 0.25s both; }
+.fade-up-3 { animation: fadeUp 0.6s 0.4s both; }
+.fade-up-4 { animation: fadeUp 0.6s 0.55s both; }
+.fade-up-5 { animation: fadeUp 0.6s 0.7s both; }
+
+/* Tag */
+.tag {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.68rem;
+  padding: 0.18rem 0.6rem;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  border-radius: 2px;
+  display: inline-block;
+  transition: border-color 0.2s, color 0.2s;
+  letter-spacing: 0.02em;
+}
+
+.tag-orange {
+  border-color: var(--orange-border);
+  color: var(--orange);
+  background: var(--orange-subtle);
+}
+
+/* Section label */
+.section-label {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  color: var(--orange);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+/* Underline link */
+.ul-link {
+  color: var(--text-dim);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1px;
+  transition: color 0.2s, border-color 0.2s;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8rem;
+}
+.ul-link:hover {
+  color: var(--orange);
+  border-color: var(--orange);
+}
+
+/* Reveal animation (JS driven) */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
